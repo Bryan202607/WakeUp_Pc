@@ -49,6 +49,14 @@ jobs:
           fi
           grep -n "usesCleartextTraffic\|USE_BIOMETRIC" "$MANIFEST"
 
+          # Pas de sauvegarde cloud : les tokens restent sur le téléphone
+          sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$MANIFEST"
+          grep -q 'android:allowBackup="false"' "$MANIFEST"
+
+      - name: Vérifier le niveau Android exigé par Google Play
+        run: |
+          grep -E "targetSdkVersion *= *(3[6-9]|[4-9][0-9])" android/variables.gradle
+
       - name: Numéro de version
         run: |
           VC=${{ github.run_number }}
