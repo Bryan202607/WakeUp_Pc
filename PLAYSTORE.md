@@ -15,7 +15,7 @@ Ce guide explique comment transformer l'appli en vraie appli Android et la mettr
 
 1. **Le compte développeur Google Play** coûte 25 dollars, une seule fois, et demande une pièce d'identité. Il faut compter quelques jours pour la vérification.
 2. **Règle des 12 testeurs.** Si ton compte est un compte personnel créé après le 13 novembre 2023, Google oblige à faire un test fermé avec au moins 12 testeurs, qui doivent rester inscrits pendant 14 jours d'affilée, avant de pouvoir publier pour tout le monde. Compte environ 3 semaines pour la première publication. Un compte d'organisation n'a pas cette obligation, mais il demande un numéro D-U-N-S.
-3. **Le nom du paquet** (`com.wakeuppc.app` dans `capacitor.config.json`) ne pourra plus jamais être changé après la première mise en ligne. Si tu veux un autre nom, change-le maintenant, par exemple `com.tonpseudo.wakeuppc`, en minuscules et sans espace.
+3. **Le nom du paquet** (`com.bryansikame.wakeuppc` dans `capacitor.config.json`) ne pourra plus jamais être changé après la première mise en ligne. Si tu veux un autre nom, change-le maintenant, par exemple `com.tonpseudo.wakeuppc`, en minuscules et sans espace.
 4. Ces règles de Google changent souvent, vérifie-les dans la Play Console avant de payer.
 
 ## Étape 1 : mettre les nouveaux fichiers dans le dépôt
