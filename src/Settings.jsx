@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Sheet from "./Sheet";
 import Row from "./Row";
 import { save } from "./api";
@@ -25,6 +26,7 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
     setCfg(next);
     save(next);
   };
+  const [privacy, setPrivacy] = useState(false);
   const set = (key) => (e) => persist({ ...cfg, [key]: e.target.value.trim() });
 
   return (
@@ -63,7 +65,9 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
           <div className="cap">Aide</div>
           <div className="list">
             <Row icon="book" color="var(--teal)" label="Guide d'utilisation" chevron onClick={openGuide} />
+            <Row icon="shield" color="var(--green)" label="Politique de confidentialité" chevron onClick={() => setPrivacy(!privacy)} />
           </div>
+          {privacy && <iframe className="privacy" src="./privacy.html" title="Politique de confidentialité" />}
 
           <div className="cap">Démonstration</div>
           <div className="list">

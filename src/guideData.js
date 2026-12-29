@@ -47,7 +47,7 @@ export const CHAPTERS = [
           "Pour allumer le PC : un **relais** toujours allumé sur le même réseau (Raspberry Pi ou autre petit appareil Linux). Un téléphone Android ne convient pas.",
           "Un **compte Tailscale** gratuit, et l'appli Tailscale sur le téléphone, le PC et le relais. Facultatif si tu n'utilises que la connexion directe.",
           "Souris, clavier, capture d'écran, veille, programmes et presse-papiers du PC : l'agent doit tourner sur **Windows**.",
-          "Pour la connexion directe et les fichiers hors internet : la **version Android** (APK ou Play Store). La page web ne peut pas s'y connecter.",
+          "Pour la connexion directe et les fichiers hors internet : la **version Android**. La page web ne peut pas s'y connecter.",
         ],
       },
     ],
@@ -170,7 +170,7 @@ export const CHAPTERS = [
       {
         t: "list",
         items: [
-          "Il faut l'**appli Android (APK)** : la page web ne peut pas joindre une adresse du réseau local, et elle ne s'ouvre pas sans internet.",
+          "Il faut l'**appli Android** : la page web ne peut pas joindre une adresse du réseau local, et elle ne s'ouvre pas sans internet.",
           "Si le PC partage sa connexion (point d'accès mobile de Windows), son adresse est presque toujours `192.168.137.1`.",
           "Si le test ne reçoit aucune réponse, ouvre le port du pare-feu une fois, dans une invite de commandes en administrateur (l'agent affiche aussi cette ligne au démarrage) :",
         ],

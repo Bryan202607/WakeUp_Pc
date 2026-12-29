@@ -435,7 +435,7 @@ export async function scanLan(onProgress, hint) {
 // Diagnostic pas à pas : renvoie une liste de { ok, text }
 export async function testDirect(url, token) {
   if (!isNative()) {
-    return [{ ok: false, text: "Cette page web ne peut pas joindre une adresse locale. Installe l'appli Android (APK) pour utiliser la connexion directe." }];
+    return [{ ok: false, text: "Cette page web ne peut pas joindre une adresse locale. Installe l'appli Android pour utiliser la connexion directe." }];
   }
   const base = normLan(url);
   if (!base) return [{ ok: false, text: "Aucune adresse « Direct » dans les réglages." }];

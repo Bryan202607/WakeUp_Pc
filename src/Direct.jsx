@@ -50,7 +50,7 @@ export function DirectSheet({ cfg, setCfg, close }) {
         <>
           {!native && (
             <p className="gwarn">
-              Cette fonction ne marche que dans l'appli Android (l'APK). La page web ne peut pas joindre une adresse du réseau local, et
+              Cette fonction ne marche que dans l'appli Android. La page web ne peut pas joindre une adresse du réseau local, et
               elle ne s'ouvre pas sans internet.
             </p>
           )}
