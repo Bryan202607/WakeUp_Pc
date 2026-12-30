@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Sheet from "./Sheet";
 import Row from "./Row";
+import Computers from "./Computers";
 import { save } from "./api";
 import { hasPin } from "./pin";
 
@@ -33,8 +34,11 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
     <Sheet title="Réglages" onClose={close}>
       {({ dismiss }) => (
         <>
-          <div className="cap">Ordinateur</div>
+          <Computers cfg={cfg} persist={persist} />
+
+          <div className="cap">Ordinateur actif</div>
           <div className="list">
+            <Field label="Nom" value={cfg.pcName} onChange={(e) => persist({ ...cfg, pcName: e.target.value })} placeholder="PC du bureau" />
             <Field label="Adresse" value={cfg.pcUrl} onChange={set("pcUrl")} placeholder="https://mon-pc.xxx.ts.net" />
             <Field label="Token" type="password" value={cfg.pcToken} onChange={set("pcToken")} placeholder="Obligatoire" />
             <Field label="Direct" value={cfg.lanPcUrl} onChange={set("lanPcUrl")} placeholder="192.168.43.2 (sans internet)" />

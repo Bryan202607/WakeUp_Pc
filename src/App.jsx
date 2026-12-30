@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { App as Native } from "@capacitor/app";
 import { call, load, save, isNative, normLan } from "./api";
 import { hasPin } from "./pin";
 import useStatus from "./useStatus";
@@ -93,6 +94,8 @@ export default function App() {
   const [armed, setArmed] = useState(null);
   const [pcLocked, setPcLocked] = useState(false); // l'écran du PC est verrouillé
   const [toast, setToast] = useState(null);
+  const [waking, setWaking] = useState(null); // allumage en cours : heure de départ
+  const [waited, setWaited] = useState(0);
   const armTimer = useRef(null);
   const lastErr = useRef(0);
   const toastTimer = useRef(null);
@@ -137,6 +140,39 @@ export default function App() {
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
+
+  // Bouton retour d'Android : ferme l'écran ouvert, sinon réduit l'appli
+  useEffect(() => {
+    if (!isNative()) return;
+    const sub = Native.addListener("backButton", () => (view ? setView(null) : Native.minimizeApp()));
+    return () => {
+      sub.then((s) => s.remove());
+    };
+  }, [view]);
+
+  // Changer d'ordinateur annule le suivi d'allumage
+  useEffect(() => setWaking(null), [cfg.pid, demo]);
+
+  useEffect(() => {
+    if (!waking) return;
+    if (pc === "on") {
+      setWaking(null);
+      buzz([12, 60, 12]);
+      say("Ordinateur allumé en " + Math.round((Date.now() - waking) / 1000) + " s");
+      return;
+    }
+    const tick = () => setWaited(Math.round((Date.now() - waking) / 1000));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [waking, pc]);
+
+  const wakeUp = async () => {
+    if (await go("wake", { wake: true, ok: "Allumage envoyé" })) {
+      setWaited(0);
+      setWaking(Date.now());
+    }
+  };
 
   const say = (text, kind = "ok") => {
     clearTimeout(toastTimer.current);
@@ -206,7 +242,7 @@ export default function App() {
         <header className="top">
           <div>
             <h1 className="title">WakeUp-Pc</h1>
-            <p className="sub">{demo ? "Mode démonstration" : "Ton ordinateur, à distance"}</p>
+            <p className="sub">{demo ? "Mode démonstration" : cfg.pcName || "Ton ordinateur, à distance"}</p>
           </div>
           <div className="top-btns">
             <button className="icon-btn" aria-label="Guide d'utilisation" onClick={() => setView("guide")}>
@@ -282,12 +318,19 @@ export default function App() {
                 <button
                   className="wake"
                   disabled={relay !== "on" || pc === "denied"}
-                  onClick={() => go("wake", { wake: true, ok: "Allumage envoyé" })}
+                  onClick={wakeUp}
                 >
                   <Icon name="bolt" size={22} />
                   Allumer l'ordinateur
                 </button>
                 {relayNote && <p className="note">{relayNote}</p>}
+                {waking && (
+                  <p className="note" role="status">
+                    {waited < 120
+                      ? "Démarrage en cours depuis " + waited + " s…"
+                      : "Toujours pas de réponse. Vérifie le câble Ethernet, le Wake-on-LAN dans le BIOS et désactive le démarrage rapide de Windows."}
+                  </p>
+                )}
                 {relay === "on" && (
                   <section className="group">
                     <Row icon="clock" color="var(--orange)" label="Réveil programmé" chevron onClick={() => setView("wake")} />
