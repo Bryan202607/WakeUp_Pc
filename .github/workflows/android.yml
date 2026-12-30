@@ -57,6 +57,23 @@ jobs:
         run: |
           grep -E "targetSdkVersion *= *(3[6-9]|[4-9][0-9])" android/variables.gradle
 
+      - name: Optimiser et obscurcir le code (R8)
+        run: |
+          GRADLE=android/app/build.gradle
+          sed -i 's/minifyEnabled false/minifyEnabled true\n            shrinkResources true/' "$GRADLE"
+          sed -i "s/proguard-android\.txt/proguard-android-optimize.txt/" "$GRADLE"
+          grep -q "minifyEnabled true" "$GRADLE"
+          grep -q "proguard-android-optimize.txt" "$GRADLE"
+          cat >> android/app/proguard-rules.pro <<'RULES'
+          # Capacitor et ses plugins sont appelés par leur nom depuis la page web
+          -keepattributes *Annotation*
+          -keep @com.getcapacitor.annotation.CapacitorPlugin public class * { *; }
+          -keep public class * extends com.getcapacitor.Plugin { *; }
+          -keepclassmembers class * {
+              @android.webkit.JavascriptInterface <methods>;
+          }
+          RULES
+
       - name: Numéro de version
         run: |
           VC=${{ github.run_number }}
