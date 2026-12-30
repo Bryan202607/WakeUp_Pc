@@ -353,9 +353,9 @@ export default function App() {
       <Suspense fallback={null}>
         {view === "keyboard" && <KeyboardScreen go={go} close={close} toPad={() => setView("touchpad")} />}
         {view === "guide" && <Guide close={close} />}
+        {view === "direct" && <DirectSheet cfg={cfg} setCfg={setCfg} close={close} />}
         </Suspense>
       {view === "unlock" && <UnlockSheet go={go} close={close} />}
-      {view === "direct" && <DirectSheet cfg={cfg} setCfg={setCfg} close={close} />}
       {view === "screen" && <ScreenSheet route={pcRoute} say={say} close={close} />}
       {view === "clipboard" && <ClipboardSheet go={go} say={say} close={close} />}
       {view === "procs" && <ProcsSheet go={go} close={close} />}

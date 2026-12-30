@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { App as Native } from "@capacitor/app";
 import Sheet from "./Sheet";
 import Row from "./Row";
 import Computers from "./Computers";
-import { save } from "./api";
+import { save , isNative } from "./api";
 import { hasPin } from "./pin";
 
 function Field({ label, value, onChange, placeholder, type = "text" }) {
@@ -28,6 +29,12 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
     save(next);
   };
   const [privacy, setPrivacy] = useState(false);
+  const [about, setAbout] = useState(false);
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    // Le numéro vient de l'appli installée : il suit chaque nouvelle version tout seul
+    if (isNative()) Native.getInfo().then((i) => setVersion(i.version + " (" + i.build + ")"), () => {});
+  }, []);
   const set = (key) => (e) => persist({ ...cfg, [key]: e.target.value.trim() });
 
   return (
@@ -70,18 +77,23 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
           <div className="list">
             <Row icon="help" color="var(--teal)" label="Guide d'utilisation" chevron onClick={openGuide} />
             <Row icon="shield" color="var(--green)" label="Politique de confidentialité" chevron onClick={() => setPrivacy(!privacy)} />
+            <Row icon="info" color="var(--indigo, var(--blue))" label="À propos" chevron onClick={() => setAbout(!about)} />
           </div>
           {privacy && <iframe className="privacy" src="./privacy.html" title="Politique de confidentialité" />}
-
-          <div className="cap">À propos</div>
-          <p className="note">
-            WakeUp-Pc est créée par Tagne Sikame Ange Bryan.
-            <br />
-            Me contacter :{" "}
-            <a href="mailto:bryansikame2023@gmail.com?subject=WakeUp-Pc" style={{ color: "var(--blue)" }}>
-              bryansikame2023@gmail.com
-            </a>
-          </p>
+          {about && (
+            <p className="note">
+              <b>WakeUp-Pc</b>
+              <br />
+              Version {version || "web"}
+              <br />
+              Créée par Tagne Sikame Ange Bryan.
+              <br />
+              Me contacter :{" "}
+              <a href="mailto:bryansikame2023@gmail.com?subject=WakeUp-Pc" style={{ color: "var(--blue)" }}>
+                bryansikame2023@gmail.com
+              </a>
+            </p>
+          )}
 
           <div className="cap">Démonstration</div>
           <div className="list">
