@@ -68,10 +68,20 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
 
           <div className="cap">Aide</div>
           <div className="list">
-            <Row icon="book" color="var(--teal)" label="Guide d'utilisation" chevron onClick={openGuide} />
+            <Row icon="help" color="var(--teal)" label="Guide d'utilisation" chevron onClick={openGuide} />
             <Row icon="shield" color="var(--green)" label="Politique de confidentialité" chevron onClick={() => setPrivacy(!privacy)} />
           </div>
           {privacy && <iframe className="privacy" src="./privacy.html" title="Politique de confidentialité" />}
+
+          <div className="cap">À propos</div>
+          <p className="note">
+            WakeUp-Pc est créée par Tagne Sikame Ange Bryan.
+            <br />
+            Me contacter :{" "}
+            <a href="mailto:bryansikame2023@gmail.com?subject=WakeUp-Pc" style={{ color: "var(--blue)" }}>
+              bryansikame2023@gmail.com
+            </a>
+          </p>
 
           <div className="cap">Démonstration</div>
           <div className="list">

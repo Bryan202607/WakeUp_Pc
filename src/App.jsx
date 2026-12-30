@@ -246,7 +246,7 @@ export default function App() {
           </div>
           <div className="top-btns">
             <button className="icon-btn" aria-label="Guide d'utilisation" onClick={() => setView("guide")}>
-              <Icon name="book" />
+              <Icon name="help" />
             </button>
             <button className="icon-btn" aria-label="Réglages" onClick={() => setView("settings")}>
               <Icon name="sliders" />
