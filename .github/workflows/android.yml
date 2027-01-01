@@ -74,6 +74,21 @@ jobs:
           }
           RULES
 
+      - name: Ajouter la connexion SSH
+        run: |
+          cp native/*.java android/app/src/main/java/com/bryansikame/wakeuppc/
+          printf "\ndependencies {\n    implementation 'com.github.mwiede:jsch:0.2.23'\n}\n" >> android/app/build.gradle
+          cat >> android/app/proguard-rules.pro <<'RULES'
+          -keep class com.jcraft.jsch.** { *; }
+          -dontwarn com.jcraft.jsch.**
+          -dontwarn org.apache.logging.**
+          -dontwarn org.slf4j.**
+          -dontwarn org.bouncycastle.**
+          -dontwarn org.newsclub.**
+          -dontwarn com.sun.jna.**
+          -dontwarn org.ietf.jgss.**
+          RULES
+
       - name: Numéro de version
         run: |
           VC=${{ github.run_number }}
