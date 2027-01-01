@@ -3,7 +3,7 @@ import Row from "./Row";
 
 // Plusieurs ordinateurs : les réglages affichés sont ceux de l'ordinateur actif.
 // Les autres sont gardés dans cfg.profiles, sur le téléphone.
-const FIELDS = ["pcName", "pcUrl", "pcToken", "lanPcUrl", "relayUrl", "relayToken", "lanRelayUrl"];
+const FIELDS = ["mac", "pcName", "pcUrl", "pcToken", "lanPcUrl", "relayUrl", "relayToken", "lanRelayUrl"];
 const pick = (cfg) => Object.fromEntries(FIELDS.map((k) => [k, cfg[k] || ""]));
 
 export default function Computers({ cfg, persist }) {

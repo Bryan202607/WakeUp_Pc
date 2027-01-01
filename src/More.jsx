@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Sheet from "./Sheet";
 import Row from "./Row";
 import Icon from "./icons";
-import { shotUrl, openExternal } from "./api";
+import { shotUrl, shotImage, openExternal } from "./api";
 import { copyText, buzz } from "./util";
 
 // ---------------------------------------------------------------- Déverrouiller le PC
@@ -77,10 +77,10 @@ export function ScreenSheet({ route, say, close }) {
     setBusy(true);
     setErr("");
     try {
-      setSrc(await shotUrl(route.base, route.token, { w: wRef.current, ...(isLive ? { live: 1 } : {}) }));
+      setSrc(await shotImage(route.base, route.token, { w: wRef.current, ...(isLive ? { live: 1 } : {}) }));
     } catch (e) {
       setBusy(false);
-      setErr("Injoignable. Tailscale ou la connexion directe est-il actif ?");
+      setErr(e.fromPc ? e.message : "Injoignable. Tailscale ou la connexion directe est-il actif ?");
       setLive(false);
     }
   };

@@ -1,4 +1,4 @@
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import { Browser } from "@capacitor/browser";
 
 const KEY = "pcr";
@@ -482,4 +482,20 @@ export async function testDirect(url, token) {
     });
   }
   return steps;
+}
+
+// Capture pour l'affichage. En connexion directe (http), l'appli Android la télécharge
+// elle-même : une balise image dans la page peut être bloquée, et ne dit pas pourquoi.
+export async function shotImage(base, token, params = {}) {
+  const url = await shotUrl(base, token, params);
+  if (!isNative() || !url.startsWith("http://")) return url;
+  const r = await CapacitorHttp.get({ url, responseType: "blob", connectTimeout: 8000, readTimeout: 20000 });
+  if (r.status === 200) return "data:image/png;base64," + r.data;
+  let why = r.data;
+  try {
+    why = (typeof why === "string" ? JSON.parse(why) : why).error;
+  } catch {
+    why = "";
+  }
+  throw Object.assign(new Error("Le PC répond : " + (why || "erreur " + r.status)), { fromPc: true });
 }

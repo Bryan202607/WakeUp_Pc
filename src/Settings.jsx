@@ -3,6 +3,8 @@ import { App as Native } from "@capacitor/app";
 import Sheet from "./Sheet";
 import Row from "./Row";
 import Computers from "./Computers";
+import Ssh from "./Ssh";
+import Wol from "./Wol";
 import { save , isNative } from "./api";
 import { hasPin } from "./pin";
 
@@ -30,6 +32,7 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
   };
   const [privacy, setPrivacy] = useState(false);
   const [about, setAbout] = useState(false);
+  const [ssh, setSsh] = useState(false);
   const [version, setVersion] = useState("");
   useEffect(() => {
     // Le numéro vient de l'appli installée : il suit chaque nouvelle version tout seul
@@ -42,6 +45,14 @@ export default function Settings({ cfg, setCfg, close, openPin, openGuide, openD
       {({ dismiss }) => (
         <>
           <Computers cfg={cfg} persist={persist} />
+
+          <Wol cfg={cfg} persist={persist} />
+
+          <div className="cap">Sans le programme WakeUp-Pc</div>
+          <div className="list">
+            <Row icon="shield" color="var(--blue)" label="Connexion SSH" chevron onClick={() => setSsh(!ssh)} />
+          </div>
+          {ssh && <Ssh />}
 
           <div className="cap">Ordinateur actif</div>
           <div className="list">

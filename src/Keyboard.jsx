@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./icons";
 import { buzz } from "./util";
-import { lockLandscape, unlockOrientation } from "./orientation";
+import { lockOrientation, unlockOrientation } from "./orientation";
 
 // Clavier plein écran. Les lettres sont envoyées comme du texte (accents compris, quel que soit le clavier du PC),
 // Ctrl / Alt / Win restent « collés » jusqu'à la touche suivante pour faire des raccourcis (Ctrl puis C = copier).
@@ -18,6 +18,13 @@ const bottom = (a, b) => [
   { label: "Win", mod: "win", w: 1.2 },
   { label: "espace", text: " ", w: 4 },
   K("Entrée", "enter", 2),
+];
+
+// Les trois rangées de lettres du QWERTY ; les autres couches ne changent pas
+const QWERTY = [
+  { keys: chars("qwertyuiop") },
+  { keys: chars("asdfghjkl") },
+  { keys: [{ label: "⇧", mod: "shift", w: 1.6 }, ...chars("zxcvbnm"), K("⌫", "backspace", 1.6, true)] },
 ];
 
 const LAYERS = {
@@ -48,6 +55,41 @@ export function KeyboardScreen({ go, close, toPad }) {
   const [layer, setLayer] = useState("abc");
   const [mods, setMods] = useState({ ctrl: false, alt: false, win: false });
   const [shift, setShift] = useState(0); // 0 = non, 1 = pour une lettre, 2 = verrouillé (majuscules)
+
+  // Sens du clavier, au choix de chacun et retenu sur le téléphone
+  const [side, setSide] = useState(() => {
+    try {
+      return localStorage.getItem("kbo") === "portrait" ? "portrait" : "landscape";
+    } catch {
+      return "landscape";
+    }
+  });
+  const turn = () => {
+    const next = side === "landscape" ? "portrait" : "landscape";
+    setSide(next);
+    try {
+      localStorage.setItem("kbo", next);
+    } catch {
+      /* choix non retenu */
+    }
+  };
+
+  // Disposition des lettres, retenue sur le téléphone
+  const [qwerty, setQwerty] = useState(() => {
+    try {
+      return localStorage.getItem("kbl") === "qwerty";
+    } catch {
+      return false;
+    }
+  });
+  const swap = () => {
+    setQwerty(!qwerty);
+    try {
+      localStorage.setItem("kbl", qwerty ? "azerty" : "qwerty");
+    } catch {
+      /* choix non retenu */
+    }
+  };
 
   const modsRef = useRef(mods);
   const shiftRef = useRef(0);
@@ -143,13 +185,11 @@ export function KeyboardScreen({ go, close, toPad }) {
     []
   );
 
-  // Le clavier s'affiche en paysage ; en le quittant, l'orientation redevient normale
   useEffect(() => {
-    lockLandscape();
-    return () => {
-      unlockOrientation();
-    };
-  }, []);
+    lockOrientation(side);
+  }, [side]);
+  // En quittant le clavier, l'orientation redevient normale
+  useEffect(() => () => void unlockOrientation(), []);
 
   const upper = shift !== 0;
 
@@ -160,12 +200,18 @@ export function KeyboardScreen({ go, close, toPad }) {
           <Icon name="back" size={20} /> Quitter
         </button>
         <span className="fs-grow" />
+        <button className="fs-btn" onClick={swap}>
+          {qwerty ? "AZERTY" : "QWERTY"}
+        </button>
+        <button className="fs-btn" onClick={turn}>
+          {side === "landscape" ? "Portrait" : "Paysage"}
+        </button>
         <button className="fs-btn" onClick={toPad}>
-          Pavé tactile
+          Pavé
         </button>
       </div>
-      <div className="kb">
-        {LAYERS[layer].map((row, i) => (
+      <div className="kb kb-main">
+        {(layer === "abc" && qwerty ? [LAYERS.abc[0], ...QWERTY, LAYERS.abc[4]] : LAYERS[layer]).map((row, i) => (
           <div key={layer + i} className={"kb-row" + (row.small ? " small" : "")}>
             {row.keys.map((key, j) => {
               const active = key.mod === "shift" ? shift !== 0 : key.mod ? mods[key.mod] : false;

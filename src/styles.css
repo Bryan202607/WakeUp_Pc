@@ -1192,6 +1192,19 @@ div.row {
   }
 }
 
+/* clavier en portrait : en bas de l'écran, comme celui du téléphone */
+@media (orientation: portrait) {
+  .kb.kb-main {
+    flex: 0 1 380px;
+    margin-top: auto;
+    gap: 6px;
+    padding: 4px 4px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .kb-main .kb-row {
+    gap: 4px;
+  }
+}
+
 /* diagnostic de la connexion directe */
 .diag {
   margin: 0 4px 10px;
@@ -1297,3 +1310,37 @@ a {
 }
 
 .privacy { width: 100%; height: 60vh; border: 0; border-radius: 12px; margin-top: 10px; }
+
+/* quatre boutons en haut du clavier : ils doivent tenir sur un petit écran */
+@media (orientation: portrait) {
+  .fs-top:has(~ .kb-main) {
+    gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .fs-top:has(~ .kb-main) .fs-btn {
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 14px;
+  }
+}
+
+.steps { text-align: left; margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; }
+.steps b { overflow-wrap: anywhere; }
+
+/* présentation de la première ouverture */
+.ob { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 12px; overflow-y: auto; text-align: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(16px + env(safe-area-inset-bottom, 0px)); background: #f2f2f7; color: #1c1c1e; }
+.ob-art { flex: 1 0 160px; align-self: stretch; display: grid; place-items: center; border-radius: 28px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ob-art span { width: 120px; height: 120px; border-radius: 34px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.ob-art svg { width: 64px; height: 64px; }
+.ob-count { margin: 8px 0 0; font-size: 13px; opacity: 0.6; }
+.ob h2 { margin: 0; font-size: 26px; }
+.ob-text { margin: 0; min-height: 72px; overflow-wrap: anywhere; line-height: 1.5; opacity: 0.75; }
+.ob .big { flex: none; width: 100%; }
+.ob-skip { background: none; border: 0; padding: 8px; color: inherit; opacity: 0.6; font: inherit; }
+.ob-dots { display: flex; gap: 8px; }
+.ob-dots i { width: 8px; height: 8px; border-radius: 4px; background: #c7c7cc; }
+.ob-dots i.on { width: 24px; background: var(--blue); }
+@media (prefers-color-scheme: dark) { .ob { background: #000; color: #fff; } }

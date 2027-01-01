@@ -6,6 +6,7 @@ import useStatus from "./useStatus";
 import Settings from "./Settings";
 import { FilesSheet } from "./Files";
 import Row from "./Row";
+import Assistant from "./Assistant";
 import Icon from "./icons";
 import { Lock, PinSheet } from "./Pin";
 import { TimerSheet, OtherSheet, MediaSheet, SendSheet, InfoSheet } from "./Tools";
@@ -257,7 +258,19 @@ export default function App() {
         {!configured ? (
           <section className="group empty appear">
             <h2>Bienvenue</h2>
-            <p>Ajoute l'adresse et le token de ton ordinateur pour commencer.</p>
+            <p>Quatre étapes pour relier ton PC (Windows). Pas de PC sous la main ? Essaie le mode démo.</p>
+            <ol className="steps">
+              <li>
+                Sur le PC, ouvre <b>bryan202607.github.io/WakeUp_Pc/WakeUp-Pc-PC.zip</b>, extrais tout, puis double-clique sur <b>Demarrer-WakeUp-Pc.bat</b>.
+              </li>
+              <li>Mets le téléphone et le PC sur le même Wi-Fi.</li>
+              <li>
+                Appuie sur <b>Configurer</b> et recopie dans « Token » le code affiché sur le PC.
+              </li>
+              <li>
+                Toujours dans les réglages, ouvre <b>Connexion directe</b> puis <b>Chercher le PC et le relais</b>.
+              </li>
+            </ol>
             <button className="big" onClick={() => setView("settings")}>
               Configurer
             </button>
@@ -312,6 +325,7 @@ export default function App() {
                     </section>
                   </div>
                 ))}
+                <Assistant go={go} />
               </div>
             ) : (
               <div className="appear">

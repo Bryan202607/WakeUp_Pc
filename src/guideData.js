@@ -5,6 +5,21 @@
 
 export const CHAPTERS = [
   {
+    id: "start",
+    title: "Démarrage rapide",
+    icon: "bolt",
+    color: "var(--green)",
+    blocks: [
+      { t: "p", text: "Le plus simple : sur le même Wi-Fi, sans Tailscale." },
+      { t: "h", text: "1. Sur le PC (Windows)" },
+      { t: "p", text: "Ouvre cette adresse, extrais tout, puis double-clique sur `Demarrer-WakeUp-Pc.bat`. Accepte la demande du pare-feu et laisse la fenêtre ouverte." },
+      { t: "code", text: "https://bryan202607.github.io/WakeUp_Pc/WakeUp-Pc-PC.zip" },
+      { t: "h", text: "2. Sur le téléphone" },
+      { t: "p", text: "Dans les réglages, recopie le **token** affiché sur le PC, puis ouvre **Connexion directe** et appuie sur **Chercher le PC et le relais**." },
+      { t: "warn", text: "Cette connexion n'est pas chiffrée : utilise-la seulement sur un réseau de confiance." },
+    ],
+  },
+  {
     id: "how",
     title: "Comment ça marche",
     icon: "info",
