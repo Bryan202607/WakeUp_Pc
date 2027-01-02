@@ -1344,3 +1344,10 @@ a {
 .ob-dots i { width: 8px; height: 8px; border-radius: 4px; background: #c7c7cc; }
 .ob-dots i.on { width: 24px; background: var(--blue); }
 @media (prefers-color-scheme: dark) { .ob { background: #000; color: #fff; } }
+
+/* sur écran tactile, pas de contour bleu qui reste après un appui (le clavier physique le garde ailleurs) */
+@media (hover: none) and (pointer: coarse) {
+  button:focus-visible {
+    outline: none;
+  }
+}
